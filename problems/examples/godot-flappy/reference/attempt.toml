@@ -1,0 +1,7 @@
+problem = "godot-flappy"
+name = "reference"
+model = ""
+agent = "human"
+prompt = ""
+date = "2026-08-15"
+notes = "author's reference solution; proves the grader passes"

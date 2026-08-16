@@ -1,0 +1,16 @@
+; godotArena viz_starter — a minimal runnable Godot 4.7 project.
+; The compatibility renderer + opengl3 driver is REQUIRED: it is the only
+; combination verified to render offscreen on CPU-only machines (xvfb + Mesa).
+
+config_version=5
+
+[application]
+
+config/name="viz_starter"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

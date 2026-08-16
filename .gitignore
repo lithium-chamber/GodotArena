@@ -1,0 +1,31 @@
+# Arena outputs (untracked by default; commit them deliberately if you want to share)
+attempts/*
+!attempts/.gitkeep
+runs/*
+!runs/.gitkeep
+
+# Download cache — the Godot binary is fetched+verified by setup.sh, never
+# committed (GitHub rejects >100 MB files; the pinned zip cache stays local)
+tools/bootstrap/*.zip
+tools/bootstrap/*.tar.*
+tools/godot/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Godot editor/import artifacts
+.godot/
+*.import
+
+# Rust attempt artifacts
+target/
+stream.jsonl
+
+# OS
+.DS_Store
+
+# Local agent-session scratch
+.zcode/
+tmp/

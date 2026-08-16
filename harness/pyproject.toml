@@ -1,0 +1,14 @@
+# Metadata only. The harness is *not* meant to be pip-installed — it runs via
+# the repo-root ./arena wrapper on system python3 (>= 3.11), zero dependencies.
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arena"
+version = "0.1.0"
+description = "godotArena harness"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["."]

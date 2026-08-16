@@ -1,0 +1,7 @@
+problem = "nbody-rust"
+name = "reference"
+model = ""
+agent = "human"
+prompt = ""
+date = "2026-08-15"
+notes = "author's reference: stdlib-only Rust solver + Godot replay frontend"

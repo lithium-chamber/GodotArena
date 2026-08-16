@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# godotArena launcher.
+# Runs the harness on system python3 (>= 3.11). Nothing is installed.
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export ARENA_ROOT="${ARENA_ROOT:-$REPO_ROOT}"
+export PYTHONPATH="$REPO_ROOT/harness${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m arena "$@"

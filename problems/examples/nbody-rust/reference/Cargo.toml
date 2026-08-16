@@ -1,0 +1,7 @@
+[package]
+name = "nbody"
+version = "0.1.0"
+edition = "2021"
+
+# Deliberately empty: this problem builds under sandbox=no-network, where
+# crates.io is unreachable. Rust stdlib only.

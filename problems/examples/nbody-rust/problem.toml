@@ -1,0 +1,21 @@
+id = "nbody-rust"
+title = "Three-body figure-8 (Rust) with live Godot visualization"
+one_liner = "Simulate gravitating bodies in Rust and watch them move."
+
+# Top-level keys must precede every [table] header: a bare key placed after
+# [limits] would belong to that table and be silently ignored.
+sandbox = "no-network"
+grader = "grader/grade.sh"
+
+[backend]
+allowed = ["rust"]
+entry = "run.sh"
+notes = "Rust stdlib only — zero crates.io dependencies; the build must work offline (cargo build --release --offline). Stream one JSON object per line and flush after every line."
+
+[frontend.godot]
+required = true
+project = "viz/"
+
+[limits]
+build_s = 600
+run_s = 300

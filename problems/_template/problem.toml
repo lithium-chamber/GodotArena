@@ -1,0 +1,47 @@
+# Problem manifest. `arena problem new <slug>` fills in the id.
+# Every key below is read by the harness (harness/arena/problem.py); comments
+# explain the contract. Delete-at-will only if you also accept the defaults.
+
+id = "TEMPLATE"
+title = "TODO: one-line human title"
+one_liner = "TODO: paste the original one-sentence prompt here, verbatim"
+
+# Top-level keys like these two MUST precede every [table] header below —
+# in TOML, a bare key placed after [limits] would belong to that table and
+# be silently ignored (the harness warns about unknown keys, so it shows).
+
+# "none" (default) or "no-network" (executed under `unshare --map-root-user --net`;
+# requires util-linux and unprivileged user namespaces).
+sandbox = "none"
+
+# Executed as: grade.sh <attempt_dir> <run_dir>, cwd = run dir. Exit 0 means
+# "grading worked" (pass or fail); the verdict goes to <run_dir>/verdict.json.
+# Full contract: docs/grading-contract.md
+grader = "grader/grade.sh"
+
+[backend]
+# Which languages attempts may use: ["any"] (default) or a restriction like
+# ["python"], ["rust"], ["godot"]. The harness itself never enforces this —
+# it is a spec statement your grader (or honor system) may enforce.
+allowed = ["any"]
+# The single script the arena executes (bash, cwd = attempt dir, under
+# limits.run_s). This is the universal adapter that makes backends language-free.
+entry = "run.sh"
+# Hard constraints for attempts, e.g. "stdlib only; no network; flush every frame".
+notes = ""
+
+[frontend.godot]
+# true -> the attempt must ALSO ship a runnable Godot 4.7 project at `project`
+# (relative to the attempt dir). It is launched by the attempt's own entry
+# script inside a virtual display; screenshots belong in $ARENA_EVIDENCE_DIR.
+# The bridge between backend and Godot is designed by the attempt — the
+# recommended default is an append-only JSONL/CSV file (docs/bridge-patterns.md).
+required = false
+project = "viz/"
+
+[limits]
+# Budget for an optional attempt-side build.sh (separate so run_s is runtime).
+build_s = 600
+# Wall-clock budget for the entry script; on expiry the whole process tree
+# is SIGKILLed and the run is recorded as "timeout".
+run_s = 300

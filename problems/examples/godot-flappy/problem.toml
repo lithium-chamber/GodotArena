@@ -1,0 +1,20 @@
+id = "godot-flappy"
+title = "Flappy-Bird-like in Godot"
+one_liner = "Make a playable Flappy Bird."
+
+# Top-level keys must precede every [table] header (TOML scoping).
+sandbox = "none"
+grader = "grader/grade.sh"
+
+[backend]
+allowed = ["godot"]
+entry = "run.sh"
+notes = "Godot 4.7 only, compatibility renderer. Physics must be deterministic: fixed timestep, no wall-clock dependence, no RNG (or a fixed seed)."
+
+[frontend.godot]
+required = true
+project = "game/"
+
+[limits]
+build_s = 120
+run_s = 120
