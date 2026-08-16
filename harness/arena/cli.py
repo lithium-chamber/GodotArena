@@ -103,7 +103,7 @@ def _validate(problem_dir: str, run_reference: bool) -> int:
 
     ref = prob.Path(problem_dir) / "reference"
     if not ref.is_dir():
-        print("\033[31m[RED]\033[0m --run-reference but no reference/ directory")
+        print(f"{status_mark('red')} --run-reference but no reference/ directory")
         return 1
     print("--run-reference: executing reference/ as a real run …")
     run_rc = _run_attempt(str(ref), problem_dir=problem_dir, grade=True)
@@ -136,7 +136,9 @@ def _run_attempt(attempt_dir: str, problem_dir: str | None, grade: bool) -> int:
         print("build phase failed — see build.log; grader skipped")
         return 1
     if not grade:
-        return 0
+        # No grader ran, so the run's own health decides: a timed-out or
+        # crashed attempt must not exit 0 just because grading was skipped.
+        return 0 if rec["status"] == "ok" and rec["exit_code"] == 0 else 1
 
     verdict = grader.grade(problem_dir, attempt_dir, run_dir)
     print(f"verdict: {verdict['status']}" + (f" score={verdict['score']}" if verdict.get("score") is not None else ""))

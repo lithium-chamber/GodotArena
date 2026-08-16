@@ -147,6 +147,14 @@ def validate(problem_dir: str | Path) -> list[tuple[str, str]]:
         out.append(("warn", f"id {m.id!r} != directory name {problem_dir.name!r}"))
     for level, msg in _unknown_key_warnings(m.raw):
         out.append((level, msg))
+    # Path-shaped manifest values resolve against the problem (grader, godot
+    # project) or attempt (entry) directory — absolute paths or traversal
+    # would silently execute/read outside it.
+    for label, rel in (("grader", m.grader), ("backend.entry", m.backend_entry),
+                       ("frontend.godot.project", m.godot_project)):
+        p = Path(rel)
+        if p.is_absolute() or ".." in p.parts:
+            out.append(("warn", f"{label} = {rel!r} is absolute or escapes the directory it resolves against"))
     if not (problem_dir / "problem.md").is_file():
         out.append(("red", "problem.md missing (the spec is mandatory)"))
     else:

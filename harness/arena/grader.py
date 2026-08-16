@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import datetime as _dt
 import json
+import math
 import os
 from pathlib import Path
 
@@ -87,7 +88,8 @@ def _normalize(v: dict) -> None:
         score = float(v.get("score"))  # a grader writing "high" must not crash the harness
     except (TypeError, ValueError):
         score = None
-    v["score"] = None if score is None else max(0.0, min(1.0, score))
+    # NaN must not clamp to 1.0 (min/max are unordered against it); +inf/-inf clamp fine
+    v["score"] = None if score is None or math.isnan(score) else max(0.0, min(1.0, score))
     checks = v.get("checks")
     if not isinstance(checks, list):  # "checks": null or a bare value -> nothing to show
         checks = []
