@@ -5,7 +5,7 @@ You may be asked to act in one of three roles. Identify your role, follow that s
 ## Global rules (always apply)
 
 1. **Never modify**: `harness/` (arena core), any `grader/` directory, any `reference/` directory, or `tools/`. If a task seems to require it, stop and report instead.
-2. **Graders are closed-book** unless the problem's `problem.md` explicitly says otherwise. Do not read files under the problem's `grader/` directory while authoring an attempt.
+2. **Graders and reference solutions are closed-book** unless the problem's `problem.md` explicitly says otherwise. Do not read files under the problem's `grader/` or `reference/` directories while authoring an attempt.
 3. **Godot 4.7 ONLY.** All Godot code you write must target Godot 4.7 / GDScript (typed where natural). Never emit Godot 3 APIs — the classic confusions: `File` (4.x: `FileAccess`), `export var` (4.x: `@export`), `onready var` (4.x: `@onready`), `KinematicBody2D` (4.x: `CharacterBody2D`), `connect("sig", self, "m")` (4.x: `sig.connect(m)`), `instance()` (4.x: `instantiate()`). When unsure, consult the official [Godot 3 → 4 migration guide](https://docs.godotengine.org/en/stable/tutorials/migrating/upgrading_to_godot_4.html).
 4. **Report honestly.** When you finish, state exactly which commands you ran and paste the final `./arena doctor` / verdict output. Never claim a run passed without its `verdict.json`.
 5. Environment facts you may rely on: the harness runs on system `python3` (≥ 3.11, zero pip packages); the Godot binary path is in `$ARENA_GODOT` during runs; visual evidence directory is `$ARENA_EVIDENCE_DIR`.
