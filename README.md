@@ -7,7 +7,7 @@ It is deliberately **not** a benchmark: no question bank, no mandatory scoring s
 ## Quickstart
 
 ```bash
-git clone <this-repo> && cd godotArena
+git clone https://github.com/lithium-chamber/GodotArena.git && cd GodotArena
 ./setup.sh          # one command: verifies python3, ensures pinned Godot 4.7.1, checks xvfb/Mesa
 ./arena doctor      # environment report; resolve any [RED] lines using the printed fix commands
 ```
